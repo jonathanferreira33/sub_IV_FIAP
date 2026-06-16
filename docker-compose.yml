@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  users-api:
+    build: 
+      context: ./vehicle-service
+    ports:
+      - "8083:8080"
+
+  vehicle-api:
+    build: 
+      context: ./vehicle-service
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_URL=postgres://user:pass@db-vehicle/vehicle_db
+      - SALES_URL=http://sales-api:8080
+    depends_on:
+      - db-vehicle
+
+  sales-api:
+    build: 
+      context: ./sales-service
+    ports:
+      - "8082:8080"
+    environment:
+      - DB_URL=postgres://user:pass@db-sales/sales_db
+      - VEHICLE_URL=http://vehicle-api:8080
+    depends_on:
+      - db-sales
+
+  db-vehicle:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: vehicle_db
+
+  db-sales:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: sales_db
