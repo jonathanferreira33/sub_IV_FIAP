@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"sub-iv/adapter/input/controller"
+	"sub-iv/sub-vehicle-platform/users-service/adapter/input/controller"
 	"sub-iv/adapter/input/controller/middlewares"
 	"github.com/gin-gonic/gin"
 )
